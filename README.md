@@ -5,9 +5,9 @@ Minimal MV3 Chrome extension that injects a "Convert to SimBrief" button on Flig
 ## Dev Setup
 
 - Requirements: Node.js 18+
-- Install deps: `npm install`
-- Build once: `npm run build`
-- Watch mode: `npm run watch`
+- Install deps: `pnpm install`
+- Build once: `pnpm run build`
+- Watch mode: `pnpm run watch`
 
 Load the unpacked extension from the `dist/` directory in Chrome:
 
