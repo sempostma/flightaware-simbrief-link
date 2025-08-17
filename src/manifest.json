@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "FlightAware → SimBrief Converter",
+  "version": "0.1.0",
+  "description": "Adds a button on FlightAware pages to generate SimBrief flight plan links.",
+  "permissions": [],
+  "host_permissions": [
+    "https://flightaware.com/*",
+    "https://*.flightaware.com/*"
+  ],
+  "background": {
+    "service_worker": "background/index.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://flightaware.com/*",
+        "https://*.flightaware.com/*"
+      ],
+      "js": [
+        "content/extract.js",
+        "content/simbrief.js",
+        "content/index.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "FlightAware → SimBrief"
+  }
+}
