@@ -23,4 +23,5 @@ Load the unpacked extension from the `dist/` directory in Chrome:
 - `src/content/styles.css` — styles for the button
 - `src/background/index.js` — background service worker
 - `scripts/build.js` — copies `src/` to `dist/`
+- `src/icons/icon.svg` — source vector icon (convert to PNG sizes for store)
 

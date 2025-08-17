@@ -12,12 +12,15 @@
     "build": "pnpm run clean && node scripts/build.js",
     "dev": "pnpm run build && pnpm run watch",
     "watch": "node scripts/build.js --watch",
-    "test": "vitest run"
+  "test": "vitest run",
+  "screenshot": "pnpm run build && node scripts/screenshot.js"
   },
   "devDependencies": {
     "chokidar": "^3.6.0",
     "fs-extra": "^11.2.0",
     "rimraf": "^5.0.5",
+  "puppeteer": "^22.13.1",
+  "sharp": "^0.33.4",
     "jsdom": "^24.1.0",
     "vitest": "^1.6.0"
   }

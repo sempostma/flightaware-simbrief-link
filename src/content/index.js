@@ -62,8 +62,24 @@
     return btn;
   }
 
+  // Heuristic: only show button on a live flight detail page with sufficient data
+  function hasFlightData() {
+    try {
+      if (!/\/live\/flight\//.test(location.pathname)) return false;
+      if (typeof window.FASB_extract !== 'function') return false;
+      const ex = window.FASB_extract();
+      if (!ex) return false;
+      const hasCallsign = !!(ex.callsign && (ex.callsign.callsign || ex.callsign.flightId));
+      const hasAirports = !!(ex.airports && (ex.airports.origin?.iata || ex.airports.origin?.icao) && (ex.airports.destination?.iata || ex.airports.destination?.icao));
+      return hasCallsign && hasAirports;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function injectButton() {
-    if (document.querySelector('.fa-sb-button')) return;
+    if (!hasFlightData()) return; // don't inject if not a flight page with data
+    if (document.querySelector('.fa-sb-button')) return; // already present
     const host = getInsertionPoint();
     const container = document.createElement('div');
     container.className = 'fa-sb-container';
@@ -71,10 +87,30 @@
     host.insertBefore(container, host.firstChild);
   }
 
-  // Initial inject and observe for navigation changes (SPA behavior)
-  injectButton();
-  const obs = new MutationObserver(() => {
-    injectButton();
-  });
+  function removeButtonIfInvalid() {
+    if (hasFlightData()) return; // still valid
+    const existing = document.querySelector('.fa-sb-container');
+    if (existing) existing.remove();
+  }
+
+  function update() {
+    // Try inject; if conditions no longer met remove
+    if (hasFlightData()) injectButton(); else removeButtonIfInvalid();
+  }
+
+  // Debounce rapid mutation bursts
+  let scheduled = false;
+  function scheduleUpdate() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      update();
+    });
+  }
+
+  // Initial attempt
+  update();
+  const obs = new MutationObserver(scheduleUpdate);
   obs.observe(document.documentElement, { subtree: true, childList: true });
 })();
