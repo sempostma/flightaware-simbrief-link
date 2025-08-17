@@ -1,9 +1,12 @@
 {
   "name": "flightaware-simbrief-extension",
   "version": "0.1.0",
-  "private": true,
+  "license": "MIT",
   "description": "Chrome extension to convert FlightAware pages to SimBrief flight plans",
   "type": "module",
+  "repository": {
+    "url": "https://github.com/sempostma/flightaware-simbrief-link"
+  },
   "scripts": {
     "clean": "rimraf dist",
     "build": "pnpm run clean && node scripts/build.js",
